@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaTech | Productos y Servicios TI</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+
+    <div id="app-container">
+
+        <header>
+            <h1 style="margin-left: 5%;">NovaTech</h1>
+            <nav style="margin-right: 5%;">
+                <a href="#productos" style="text-decoration: none;">Productos</a>
+                <a href="#servicios" style="text-decoration: none;">Servicios</a>
+                <a href="#contacto" style="text-decoration: none;">Contacto</a>
+                <button id="toggle-cart" class="cart-highlight">
+                    <i class="fas fa-shopping-cart"></i> Carrito (<span id="cart-item-count">0</span>)
+                </button>
+            </nav>
+        </header>
+
+        <div id="promo-banner" style="text-align: end; margin-bottom: 10px;">¡Aprovecha 20% de descuento en accesorios y envío gratis en compras mayores a $10,000!</div>
+
+        <main>
+            <section id="about-us">
+                <div class="about-container">
+                    <h2>Bienvenidos a NovaTech</h2>
+                    <div class="about-content">
+                        <div class="about-text" style="text-align: justify;">
+                            <p>En NovaTech somos su socio estratégico para la transformación digital. Ofrecemos <span style="font-weight: bold;">productos de hardware y software de vanguardia</span>, complementados con <span style="font-weight: bold;">servicios de TI</span> esenciales como soporte, consultoría en la nube y optimización de redes, asegurando la continuidad y eficiencia de su negocio.</p>
+                            <p>Nuestro compromiso es ofrecer:</p>
+                            <ul>
+                                <li>Productos de marcas reconocidas y confiables.</li>
+                                <li>Asesoría técnica especializada y consultoría TI.</li>
+                                <li>Garantía en todos nuestros productos y servicios.</li>
+                                <li>Servicio post-venta personalizado.</li>
+                            </ul>
+                        </div>
+                        <div class="about-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i>
+                                <span class="stat-number">5000+</span>
+                                <span class="stat-label">Clientes Satisfechos</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Productos Garantizados</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-shipping-fast"></i>
+                                <span class="stat-number">24h</span>
+                                <span class="stat-label">Envío Express</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="selling-sections">
+                <section id="productos">
+                    <h2>Productos de Hardware y Software</h2>
+                    <div class="product-grid" id="product-grid-products">
+                        <div id="loading-products">Cargando productos...</div>
+                    </div>
+                </section>
+
+                <section id="servicios" style="margin-top: 3%;">
+                    <h2>Servicios y Soluciones de TI Empresariales</h2>
+                    <div class="product-grid" id="product-grid-services">
+                        <div id="loading-services">Cargando servicios...</div>
+                    </div>
+                </section>
+            </div>
+
+            <section id="contacto">
+                <h2>¿Dónde Encontrarnos?</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Información de Contacto</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Constitución 1254, Centro, Monterrey, N.L.</p>
+                        <p><i class="fas fa-phone"></i> Teléfono: (81) 8123-4567</p>
+                        <p><i class="fas fa-envelope"></i> Email: contacto@nnovatech.com</p>
+                        <p><i class="fas fa-clock"></i> Horario: Lunes a Sábado 10:00 - 20:00</p>
+                    </div>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3595.4747879724366!2d-100.31778792374644!3d25.672576577651724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662be3551615555%3A0x65c71e7c4670!2sAv.+Constituci%C3%B3n%2C+Centro%2C+Monterrey%2C+N.L.!5e0!3m2!1ses!2smx!4v1669956521012!5m2!1ses!2smx"
+                            width="100%" 
+                            height="450" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="cart-panel" style="display:none;">
+            <div id="cart-content">
+                <div class="cart-header">
+                    <h2>Tu Carrito de Compras</h2>
+                    <button id="close-cart-top" class="close-cart-button">&times;</button>
+                </div>
+                <div class="cart-body">
+                    <div id="cart-list">
+                        <p id="empty-cart-message">El carrito está vacío.</p>
+                    </div>
+                    <div id="cart-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">Subtotal:</span>
+                            <span class="summary-value" id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Envío (Base):</span>
+                            <span class="summary-value" id="shipping-cost">$25.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">IVA (16%):</span>
+                            <span class="summary-value" id="tax-amount">$0.00</span>
+                        </div>
+                        <div class="summary-item total">
+                            <span class="summary-label">Total a Pagar:</span>
+                            <span class="summary-value" id="final-total">$25.00</span>
+                        </div>
+                    </div>
+                    <button id="continue-checkout" class="continue-checkout">Continuar compra</button>
+                    <button id="close-cart-bottom" class="close-cart-bottom">Cerrar Carrito</button>
+                </div>
+            </div>
+        </div>
+
+        <form id="checkout-form" style="display:none;">
+            <h3>Finalizar Compra</h3>
+            <div class="form-section">
+                <h4>Datos Personales</h4>
+                <label for="name">Nombre Completo:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Correo Electrónico:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="phone">Teléfono:</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10 dígitos" required>
+                <label for="address">Dirección de Entrega:</label>
+                <input type="text" id="address" name="address" placeholder="Calle, número, colonia, ciudad" required>
+            </div>
+            <div class="form-section">
+                <h4>Datos de Pago</h4>
+                <label for="payment-method">Método de Pago:</label>
+                <select id="payment-method" name="payment-method" required>
+                    <option value="">Selecciona un método de pago</option>
+                    <option value="credit">Tarjeta de Crédito</option>
+                    <option value="debit">Tarjeta de Débito</option>
+                    <option value="paypal">PayPal</option>
+                </select>
+                <div id="card-details" style="display: none;">
+                    <label for="card-number">Número de Tarjeta:</label>
+                    <input type="text" id="card-number" name="card-number" maxlength="16" pattern="[0-9]{16}" placeholder="1234 5678 9012 3456">
+                    <div class="card-extra-info">
+                        <div>
+                            <label for="card-expiry">Fecha de Vencimiento:</label>
+                            <input type="text" id="card-expiry" name="card-expiry" maxlength="5" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/([0-9]{2})">
+                        </div>
+                        <div>
+                            <label for="card-cvv">CVV:</label>
+                            <input type="text" id="card-cvv" name="card-cvv" maxlength="3" pattern="[0-9]{3}" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="submit">Realizar Pago</button>
+        </form>
+
+        <div id="confirmation-modal" style="display:none; background-color: white;">
+            <div id="confirmation-content">
+                <h2>¡Compra Realizada con Éxito!</h2>
+                <div id="receipt-details" style="background-color: white;">
+                </div>
+                <button id="close-confirmation">Continuar</button>
+            </div>
+        </div>
+
+        <div id="feedback-section">
+            <div class="feedback-container">
+                <h2>Sugerencias y Reportes</h2>
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label for="feedback-type">Tipo de Mensaje:</label>
+                        <select id="feedback-type" name="feedback-type" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="suggestion">Sugerencia</option>
+                            <option value="report">Reporte de Producto/Servicio</option>
+                            <option value="complaint">Queja</option>
+                            <option value="other">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-product">Producto/Servicio (opcional):</label>
+                        <select id="feedback-product" name="feedback-product">
+                            <option value="">Selecciona un ítem</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-name">Nombre:</label>
+                        <input type="text" id="feedback-name" name="feedback-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-email">Correo Electrónico:</label>
+                        <input type="email" id="feedback-email" name="feedback-email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-message">Mensaje:</label>
+                        <textarea id="feedback-message" name="feedback-message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+        
+        <footer id="footer-text">
+            © 2025 NovaTech. Todos los derechos reservados.
+        </footer>
+
+        <div id="error-modal" style="display:none;">
+            <div id="error-content">
+                <h2>Error</h2>
+                <p id="error-message">Ha ocurrido un error inesperado.</p>
+                <button id="close-error">Cerrar</button>
+            </div>
+        </div>
+    
+        <div id="specs-modal" style="display:none;">
+            <div id="specs-content">
+                <button id="close-specs">&times;</button>
+                <div id="product-details">
+                    <img id="modal-product-img" src="" alt="" onerror="this.onerror=null;this.src='https://placehold.co/400x350/cccccc/333333?text=Sin+Imagen';" class="product-image">
+                    <div class="product-info">
+                        <h2 id="modal-product-title"></h2>
+                        <div id="modal-product-specs"></div>
+                        <div class="modal-price-cart">
+                            <span id="modal-product-price"></span>
+                            <button id="modal-add-to-cart" class="add-to-cart">Añadir al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification" style="display: none;">
+        <div class="notification-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="notification-message"></span>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        const SHIPPING_BASE = 25.00;
+        const TAX_RATE = 0.16;
+
+        const PRODUCTS_DATA = [
+            { id: 1, name: "Laptop Quantum X (RTX 4080)", price: 35999.00, image: "https://c1.neweggimages.com/productimage/nb640/34-156-700-02.jpg", description: "Potencia extrema para gaming y creación de contenido.", type: "product" },
+            { id: 2, name: "Laptop Business Pro (15h Batería)", price: 9999.50, image: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRN58ghT6Hlg-AF7R4HQq-ziO1PrWYwzpGI4jba286WyaiwZGznA2j8BKcr-ehmTyr898gejNfnj3k_bUIdKHzZsnF6iVXJkdng2H2wR9SUsSKhBM4gnYuwiw", description: "Diseño elegante y batería de larga duración para profesionales.", type: "product" },
+            { id: 3, name: "Microsoft 365 (Suscripción Anual)", price: 1899.00, image: "https://m.media-amazon.com/images/I/715aC08CD9S._AC_UF894,1000_QL80_.jpg", description: "Suscripción anual para hasta 6 usuarios.", type: "product" },
+            { id: 4, name: "Cable HDMI Premium (8K)", price: 399.90, image: "https://m.media-amazon.com/images/I/81i+RJVMZpL.jpg", description: "Soporte para 8K a 60Hz y 4K a 120Hz.", type: "product" },
+            { id: 5, name: "PC Gaming Pro RGB (RTX 4090)", price: 45000.00, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOA3-eFpe1jX0mXYZqX9PXV2nDHG09qJanZQ&s", description: "Iluminación RGB, Intel Core i9 y RTX 4090.", type: "product" },
+            { id: 6, name: "Monitor 4K Ultra (144Hz)", price: 15999.00, image: "https://m.media-amazon.com/images/I/91KCKmfgCoL.jpg", description: "27 pulgadas, panel IPS, HDR, 144Hz.", type: "product" },
+            
+            { id: 101, name: "Soporte Técnico Premium (1 año)", price: 2999.00, image: "https://st3.depositphotos.com/1688079/17310/i/450/depositphotos_173109666-stock-photo-tech-support-premium-brown-round.jpg", description: "Soporte remoto y en sitio ilimitado por 12 meses, SLA garantizado.", type: "service" },
+            { id: 102, name: "Consultoría Migración a la Nube", price: 5500.00, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0lhXJLoZmD36RIGZwU4aJ-M46C08pzptUWQ&s", description: "Asesoría y migración de infraestructura básica a AWS o Azure.", type: "service" },
+            { id: 103, name: "Instalación de Red WiFi Empresarial", price: 1500.00, image: "https://www.ts-telecon.es/sites/default/files/cobertura-wifi-repetidor.jpg", description: "Instalación y configuración de red segura con 3 puntos de acceso.", type: "service" },
+            { id: 104, name: "Recuperación de Datos HDD (Nivel 1)", price: 999.00, image: "https://laby.es/wp-content/uploads/2022/09/recuperacion_datos_disco_duro_mac3.png", description: "Intento de recuperación de archivos borrados en discos sin daño físico.", type: "service" },
+        ];
+
+        const productSpecs = {
+            1: { general: { "Procesador": "Intel Core i9 12900H", "RAM": "32GB DDR5", "Almacenamiento": "2TB NVMe SSD", "SO": "Windows 11 Pro" }, grafica: { "GPU": "NVIDIA RTX 4080 16GB", "Pantalla": "15.6'' QHD 165Hz" } },
+            2: { general: { "Procesador": "Intel Core i7 1265U", "RAM": "16GB DDR4", "Almacenamiento": "512GB NVMe SSD", "SO": "Windows 11 Pro" }, caracteristicas: { "Batería": "Hasta 15 horas", "Peso": "1.3 kg", "Seguridad": "Lector de huellas" } },
+            3: { detalles: { "Tipo": "Suscripción", "Vigencia": "1 Año", "Usuarios": "Hasta 6 personas", "Incluye": "Word, Excel, PowerPoint, Outlook, 1TB OneDrive" } },
+            4: { detalles: { "Estándar": "HDMI 2.1", "Resolución Máx": "8K @ 60Hz / 4K @ 120Hz", "Longitud": "3 metros", "Certificación": "Ultra High Speed" } },
+            5: { general: { "Procesador": "Intel Core i9 13900K", "RAM": "64GB DDR5", "Almacenamiento": "4TB NVMe SSD", "SO": "Windows 11 Pro" }, grafica: { "GPU": "NVIDIA RTX 4090 24GB", "Refrigeración": "Líquida AIO" } },
+            6: { detalles: { "Tamaño": "27 pulgadas", "Resolución": "3840 x 2160 (4K)", "Tasa de Refresco": "144Hz", "Panel": "IPS, HDR600" } },
+            101: { detalles: { "Cobertura": "Remoto y On-site", "Vigencia": "1 Año", "SLA": "Respuesta garantizada en 4 horas.", "Disponibilidad": "24/7" } },
+            102: { detalles: { "Plataformas": "AWS, Azure o Google Cloud", "Alcance": "Migración de hasta 5 cuentas de correo y 5 GB de datos.", "Fases": "Análisis, Planificación, Ejecución, Verificación." } },
+            103: { detalles: { "Alcance": "3 Puntos de Acceso", "Configuración": "Redes WiFi separadas (Huéspedes y Privada).", "Seguridad": "WPA3", "Reporte": "Entrega de mapa de calor de cobertura." } },
+            104: { detalles: { "Nivel": "Lógico (Sin daño físico)", "Dispositivos": "HDD, SSD (no cifrados)", "Proceso": "Diagnóstico inicial gratuito.", "Garantía": "Solo si se recuperan datos." } }
+        };
+        
+        const productGridProducts = document.getElementById('product-grid-products'); 
+        const productGridServices = document.getElementById('product-grid-services');
+        const cartPanel = document.getElementById('cart-panel');
+        const toggleCartButton = document.getElementById('toggle-cart');
+        const closeCartTopButton = document.getElementById('close-cart-top'); 
+        const cartList = document.getElementById('cart-list');
+        const subtotalElement = document.getElementById('subtotal');
+        const taxElement = document.getElementById('tax-amount');
+        const finalTotalElement = document.getElementById('final-total');
+        const cartItemCount = document.getElementById('cart-item-count');
+        const checkoutForm = document.getElementById('checkout-form');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const confirmationModal = document.getElementById('confirmation-modal');
+        const receiptDetails = document.getElementById('receipt-details');
+        const closeConfirmationButton = document.getElementById('close-confirmation');
+        const errorModal = document.getElementById('error-modal');
+        const errorMessageElement = document.getElementById('error-message');
+        const closeErrorButton = document.getElementById('close-error');
+        const closeCartBottomButton = document.getElementById('close-cart-bottom');
+        const continueCheckoutButton = document.getElementById('continue-checkout');
+        const paymentMethod = document.getElementById('payment-method');
+        const cardDetails = document.getElementById('card-details');
+        const feedbackForm = document.getElementById('feedback-form');
+        const feedbackProductSelect = document.getElementById('feedback-product');
+        const specsModal = document.getElementById('specs-modal');
+        const closeSpecsButton = document.getElementById('close-specs');
+        const modalAddToCartButton = document.getElementById('modal-add-to-cart');
+        const notification = document.getElementById('notification');
+
+
+        function showMessage(message, isError = false, receipt = null) {
+            if (isError) {
+                errorMessageElement.textContent = message;
+                errorModal.style.display = 'flex';
+            } else {
+                if (receipt) {
+                    receiptDetails.innerHTML = `
+                        <p><strong>Número de Orden:</strong> ${Math.floor(Math.random() * 100000)}</p>
+                        <p><strong>Fecha:</strong> ${new Date().toLocaleDateString()}</p>
+                        <p><strong>Nombre:</strong> ${receipt.name}</p>
+                        <p><strong>Email:</strong> ${receipt.email}</p>
+                        <hr>
+                        <h4>Detalle de Ítems:</h4>
+                        <ul style="list-style: none; padding-left: 0; text-align: left;">
+                            ${receipt.items.map(item => `<li><i class="fas fa-check"></i> ${item.name} x ${item.quantity} ($${(item.price * item.quantity).toFixed(2)})</li>`).join('')}
+                        </ul>
+                        <hr>
+                        <p>Subtotal: <strong>$${receipt.subtotal.toFixed(2)}</strong></p>
+                        <p>Envío: <strong>$${receipt.shipping.toFixed(2)}</strong></p>
+                        <p>IVA: <strong>$${receipt.tax.toFixed(2)}</strong></p>
+                        <h3 style="color: #1e40af;">Total Pagado: <strong>$${receipt.total.toFixed(2)}</strong></h3>
+                    `;
+                } else {
+                    receiptDetails.innerHTML = `<p>${message}</p>`;
+                }
+                confirmationModal.style.display = 'flex';
+            }
+        }
+
+        closeErrorButton.addEventListener('click', () => {
+            errorModal.style.display = 'none';
+        });
+
+        closeConfirmationButton.addEventListener('click', () => {
+            confirmationModal.style.display = 'none';
+            if (cart.length === 0 && document.getElementById('receipt-details').innerHTML.includes('Total Pagado:')) {
+                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        closeSpecsButton.addEventListener('click', () => {
+            specsModal.style.display = 'none';
+        });
+
+        function updateCartSummary() {
+            let subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            let tax = (subtotal > 0 ? (subtotal + SHIPPING_BASE) * TAX_RATE : 0);
+            let finalTotal = subtotal + SHIPPING_BASE + tax;
+            let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (subtotal === 0) {
+                tax = 0;
+                finalTotal = 0;
+            }
+
+            subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+            taxElement.textContent = `$${tax.toFixed(2)}`;
+            finalTotalElement.textContent = `$${finalTotal.toFixed(2)}`;
+            cartItemCount.textContent = totalItems;
+
+            emptyCartMessage.style.display = totalItems === 0 ? 'block' : 'none';
+
+            return { subtotal, shipping: subtotal > 0 ? SHIPPING_BASE : 0, tax, total: finalTotal, totalItems };
+        }
+
+        function renderCart() {
+            cartList.innerHTML = '';
+            const { totalItems } = updateCartSummary();
+
+            if (totalItems === 0) {
+                cartList.appendChild(emptyCartMessage);
+                return;
+            }
+
+            cart.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <p>${item.name} ($${item.price.toFixed(2)})</p>
+                    <div class="quantity-controls">
+                        <button class="remove-one" data-id="${item.id}">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="add-one" data-id="${item.id}">+</button>
+                        <button class="delete-item" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                `;
+                cartList.appendChild(itemDiv);
+            });
+        }
+
+        function showNotification(message) {
+            const notificationMessage = document.getElementById('notification-message');
+            notificationMessage.textContent = message;
+            notification.style.display = 'flex';
+            
+            notification.classList.remove('animate');
+            void notification.offsetWidth; 
+            notification.classList.add('animate');
+
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+                showNotification(`Se agregó otra unidad de ${name} al carrito`);
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+                showNotification(`${name} fue agregado al carrito`);
+            }
+            renderCart();
+        }
+        
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = product.type === 'service' ? 'product-card service-card' : 'product-card';
+            card.dataset.id = product.id;
+            card.dataset.name = product.name;
+            card.dataset.price = product.price;
+
+            const icon = product.type === 'service' ? 'fas fa-handshake' : 'fas fa-laptop-code';
+            const actionText = product.type === 'service' ? 'Contratar' : 'Añadir';
+            const typeLabel = `<span class="item-tag ${product.type}-tag"><i class="${icon}"></i> ${product.type === 'service' ? 'Servicio TI' : 'Producto'}</span>`;
+            
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null;this.src='https://placehold.co/400x300/cccccc/333333?text=Sin+Imagen';" class="product-image">
+                ${typeLabel}
+                <h3 class="product-title">${product.name}</h3>
+                <p class="product-description">${product.description}</p>
+                <span class="product-price">$${product.price.toFixed(2)}</span>
+                <button class="add-to-cart-btn" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}">${actionText} al Carrito</button>
+            `;
+            
+            card.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('add-to-cart-btn')) {
+                     showSpecsModal(product.id);
+                }
+            });
+
+            return card;
+        }
+
+        function renderProducts() {
+            productGridProducts.innerHTML = '';
+            productGridServices.innerHTML = '';
+
+            const products = PRODUCTS_DATA.filter(p => p.type === 'product');
+            const services = PRODUCTS_DATA.filter(p => p.type === 'service');
+
+            if (products.length > 0) {
+                 products.forEach(product => {
+                    productGridProducts.appendChild(createProductCard(product));
+                });
+            } else {
+                productGridProducts.innerHTML = '<p>No hay productos de hardware o software disponibles en este momento.</p>';
+            }
+           
+            if (services.length > 0) {
+                services.forEach(service => {
+                    productGridServices.appendChild(createProductCard(service));
+                });
+            } else {
+                productGridServices.innerHTML = '<p>No hay servicios de TI disponibles en este momento.</p>';
+            }
+
+            
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation(); 
+                    const id = parseInt(e.target.dataset.id);
+                    const name = e.target.dataset.name;
+                    const price = parseFloat(e.target.dataset.price);
+                    addToCart(id, name, price);
+                });
+            });
+
+            fillFeedbackProductOptions();
+        }
+
+        function fillFeedbackProductOptions() {
+            feedbackProductSelect.innerHTML = '<option value="">N/A (Otro)</option>';
+            PRODUCTS_DATA.forEach(product => {
+                const typePrefix = product.type === 'service' ? '[SERVICIO]' : '[PRODUCTO]';
+                const option = document.createElement('option');
+                option.value = product.id;
+                option.textContent = `${typePrefix} ${product.name}`;
+                feedbackProductSelect.appendChild(option);
+            });
+        }
+
+        function showSpecsModal(productId) {
+            const product = PRODUCTS_DATA.find(p => p.id === productId);
+            const specs = productSpecs[productId];
+
+            if (!product || !specs) {
+                showMessage("No hay especificaciones/detalles disponibles para este ítem.", true);
+                return;
+            }
+
+            document.getElementById('modal-product-img').src = product.image;
+            document.getElementById('modal-product-title').textContent = product.name;
+            document.getElementById('modal-product-price').textContent = `$${product.price.toFixed(2)}`;
+            
+            const specsContainer = document.getElementById('modal-product-specs');
+            specsContainer.innerHTML = '';
+            
+            const typeTag = product.type === 'service' 
+                ? '<h4 style="color: #14b8a6; margin-bottom: 10px;">Tipo: Servicio de TI</h4>'
+                : '<h4 style="color: #1e40af; margin-bottom: 10px;">Tipo: Producto Físico</h4>';
+            specsContainer.innerHTML += typeTag;
+
+
+            for (const category in specs) {
+                const categoryDiv = document.createElement('div');
+                const categoryTitle = category.charAt(0).toUpperCase() + category.slice(1).replace(/([A-Z])/g, ' $1'); // Formato legible
+                categoryDiv.innerHTML = `<h4>${categoryTitle}</h4>`;
+                const ul = document.createElement('ul');
+                for (const key in specs[category]) {
+                    const li = document.createElement('li');
+                    li.textContent = `${key}: ${specs[category][key]}`;
+                    ul.appendChild(li);
+                }
+                categoryDiv.appendChild(ul);
+                specsContainer.appendChild(categoryDiv);
+            }
+
+            modalAddToCartButton.dataset.id = product.id;
+            modalAddToCartButton.dataset.name = product.name;
+            modalAddToCartButton.dataset.price = product.price;
+
+            modalAddToCartButton.textContent = product.type === 'service' ? 'Contratar Servicio' : 'Añadir al Carrito';
+            
+            specsModal.style.display = 'flex';
+        }
+
+        modalAddToCartButton.addEventListener('click', (e) => {
+            const id = parseInt(e.target.dataset.id);
+            const name = e.target.dataset.name;
+            const price = parseFloat(e.target.dataset.price);
+            addToCart(id, name, price);
+            specsModal.style.display = 'none'; 
+        });
+
+
+        cartList.addEventListener('click', (e) => {
+            const target = e.target;
+            const id = parseInt(target.dataset.id);
+            const itemIndex = cart.findIndex(item => item.id === id);
+
+            if (itemIndex > -1) {
+                if (target.classList.contains('add-one')) {
+                    cart[itemIndex].quantity += 1;
+                } else if (target.classList.contains('remove-one')) {
+                    if (cart[itemIndex].quantity > 1) {
+                        cart[itemIndex].quantity -= 1;
+                    } else {
+                        cart.splice(itemIndex, 1);
+                    }
+                } else if (target.classList.contains('delete-item') || target.closest('.delete-item')) {
+                     cart.splice(itemIndex, 1);
+                }
+            }
+
+            renderCart();
+        });
+
+        toggleCartButton.addEventListener('click', () => {
+            cartPanel.style.display = 'flex';
+        });
+
+        closeCartTopButton.addEventListener('click', () => {
+            cartPanel.style.display = 'none';
+        });
+
+        closeCartBottomButton.addEventListener('click', () => {
+            cartPanel.style.display = 'none';
+        });
+
+        continueCheckoutButton.addEventListener('click', () => {
+            if (cart.length === 0) {
+                 showMessage("El carrito está vacío. Por favor, añade productos para continuar.", true);
+                 return;
+            }
+            cartPanel.style.display = 'none';
+            checkoutForm.style.display = 'block';
+            window.scrollTo({ top: checkoutForm.offsetTop - 80, behavior: 'smooth' }); 
+        });
+
+        paymentMethod.addEventListener('change', (e) => {
+            if (e.target.value === 'credit' || e.target.value === 'debit') {
+                cardDetails.style.display = 'block';
+                document.getElementById('card-number').required = true;
+                document.getElementById('card-expiry').required = true;
+                document.getElementById('card-cvv').required = true;
+            } else {
+                cardDetails.style.display = 'none';
+                document.getElementById('card-number').required = false;
+                document.getElementById('card-expiry').required = false;
+                document.getElementById('card-cvv').required = false;
+            }
+        });
+
+        checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (cart.length === 0) {
+                showMessage("Tu carrito está vacío. Añade productos antes de finalizar la compra.", true);
+                return;
+            }
+
+            const formData = new FormData(checkoutForm);
+            const payMethod = formData.get('payment-method');
+            
+            if (payMethod === 'credit' || payMethod === 'debit') {
+                const cardNum = formData.get('card-number');
+                const cardExp = formData.get('card-expiry');
+                const cvv = formData.get('card-cvv');
+                
+                if (!cardNum || cardNum.length !== 16) {
+                    showMessage("Por favor, ingresa un número de tarjeta de 16 dígitos válido.", true);
+                    return;
+                }
+                if (!cardExp || !cardExp.match(/^(0[1-9]|1[0-2])\/([0-9]{2})$/)) {
+                    showMessage("Por favor, ingresa una fecha de vencimiento válida (MM/YY).", true);
+                    return;
+                }
+                if (!cvv || cvv.length !== 3) {
+                    showMessage("Por favor, ingresa un CVV de 3 dígitos válido.", true);
+                    return;
+                }
+            }
+
+            const { subtotal, shipping, tax, total } = updateCartSummary();
+
+            const receipt = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                paymentMethod: payMethod,
+                items: cart.map(item => ({ name: item.name, quantity: item.quantity, price: item.price })),
+                subtotal,
+                shipping,
+                tax,
+                total
+            };
+
+            cart = [];
+            renderCart();
+            checkoutForm.reset();
+            checkoutForm.style.display = 'none'; 
+            showMessage("¡Tu compra ha sido procesada exitosamente!", false, receipt);
+        });
+
+        feedbackForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let confirmationMessage = '¡Gracias por tus comentarios! Hemos recibido tu mensaje y lo revisaremos para mejorar nuestros productos y servicios.';
+            
+            showMessage(confirmationMessage, false);
+            feedbackForm.reset();
+        });
+
+        window.onload = function() {
+            renderProducts();
+            renderCart();
+        };
+
+    </script>
+</body>
+</html
